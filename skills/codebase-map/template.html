@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/*TITLE*/</title>
+<style>
+/*FONTS*/
+:root {
+  --t-background: var(--background, #ffffff);
+  --t-foreground: var(--foreground, #262626);
+  --t-card: var(--card, #ffffff);
+  --t-border: var(--border, rgb(0 0 0 / 0.08));
+  --t-muted: var(--muted, rgb(0 0 0 / 0.04));
+  --t-muted-foreground: var(--muted-foreground, #666666);
+  --t-secondary: var(--secondary, rgb(0 0 0 / 0.04));
+  --t-success: var(--success, #10b981);
+  --t-warning: var(--warning, #f59e0b);
+  --t-info: var(--info, #3b82f6);
+  --t-destructive: var(--destructive, #ef4444);
+  --t-ring: var(--ring, #737373);
+  --t-code-background: var(--code-background, #f5f5f5);
+  --t-radius: var(--radius, 0.625rem);
+  --t-font-sans: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  --t-font-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+}
+@media (prefers-color-scheme: dark) {
+:root {
+  --t-background: var(--background, #161616);
+  --t-foreground: var(--foreground, #f5f5f5);
+  --t-card: var(--card, #1b1b1b);
+  --t-border: var(--border, rgb(255 255 255 / 0.08));
+  --t-muted: var(--muted, rgb(255 255 255 / 0.05));
+  --t-muted-foreground: var(--muted-foreground, #9a9a9a);
+  --t-secondary: var(--secondary, rgb(255 255 255 / 0.06));
+  --t-success: var(--success, #10b981);
+  --t-warning: var(--warning, #f59e0b);
+  --t-info: var(--info, #3b82f6);
+  --t-destructive: var(--destructive, #f05656);
+  --t-ring: var(--ring, #8a8a8a);
+  --t-code-background: var(--code-background, #222222);
+}
+}
+html.standalone { color-scheme: light dark; }
+html.standalone body { margin: 0; padding: 32px 16px 56px; background: var(--t-background); color: var(--t-foreground); }
+:root {
+  --font-ui: /*FONT_STACK*/;
+  --r-sm: calc(var(--t-radius) - 4px);
+  --r-md: calc(var(--t-radius) - 2px);
+  --r-lg: var(--t-radius);
+  --r-xl: calc(var(--t-radius) + 4px);
+  --shadow-xs: 0 1px 2px color-mix(in oklab, black 5%, transparent);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.wrap { max-width: 728px; margin: 0 auto; font-family: var(--font-ui); color: var(--t-foreground); font-size: 14px; }
+h1 { font-size: 24px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2; margin: 4px 0 8px; }
+h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 6px; }
+h3 { font-size: 14px; font-weight: 600; margin: 0; }
+p { margin: 0; line-height: 1.55; font-size: 14px; }
+.lead { color: var(--t-muted-foreground); font-size: 15px; max-width: 62ch; }
+section { margin-top: 48px; }
+.hint { color: var(--t-muted-foreground); font-size: 14px; line-height: 1.55; margin-bottom: 16px; max-width: 66ch; }
+code, .mono { font-family: var(--t-font-mono); font-size: 12px; }
+button { font: inherit; color: inherit; }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--t-ring); outline-offset: 2px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 11px; border: 1px solid var(--t-border); border-radius: var(--r-lg); background: var(--t-card); box-shadow: var(--shadow-xs); font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.btn:hover { background: color-mix(in oklab, var(--t-foreground) 4%, var(--t-card)); }
+.btn.sm { height: 28px; padding: 0 9px; font-size: 13px; }
+.btn[aria-pressed="true"] { background: var(--t-secondary); border-color: color-mix(in oklab, var(--t-foreground) 30%, transparent); }
+
+.seg { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: var(--r-lg); background: var(--t-muted); flex-wrap: wrap; }
+.seg-item { position: relative; display: inline-flex; align-items: center; height: 30px; padding: 0 9px; border: 1px solid transparent; border-radius: var(--r-md); background: none; color: var(--t-muted-foreground); font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.seg-item:hover { color: var(--t-foreground); }
+.seg-item .count { margin-left: 6px; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--t-muted-foreground); }
+.seg-item[aria-pressed="true"], .seg-item:has(input:checked) { background: var(--t-background); color: var(--t-foreground); box-shadow: 0 1px 3px color-mix(in oklab, black 8%, transparent); border-color: var(--t-border); }
+.seg-item input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg-item:has(input:focus-visible) { outline: 2px solid var(--t-ring); outline-offset: 1px; }
+
+.badge { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: var(--r-sm); font-size: 12px; font-weight: 500; white-space: nowrap; background: color-mix(in oklab, var(--tone) 12%, transparent); color: color-mix(in oklab, var(--tone) 62%, var(--t-foreground)); }
+.badge.success { --tone: var(--t-success); }
+.badge.warning { --tone: var(--t-warning); }
+.badge.info { --tone: var(--t-info); }
+.badge.destructive { --tone: var(--t-destructive); }
+.badge.neutral { background: var(--t-muted); color: var(--t-muted-foreground); }
+
+.card { border: 1px solid var(--t-border); border-radius: var(--r-xl); background: var(--t-card); box-shadow: var(--shadow-xs); }
+
+.flow { margin-top: 24px; }
+.step > h3 { display: flex; align-items: baseline; gap: 10px; font-size: 15px; margin-bottom: 14px; }
+.step > h3 span { color: var(--t-muted-foreground); font-weight: 500; font-variant-numeric: tabular-nums; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.arrow { display: flex; justify-content: center; height: 48px; align-items: center; color: var(--t-muted-foreground); opacity: .7; }
+.arrow svg { width: 16px; height: 28px; }
+.node { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 10px; text-align: left; padding: 14px 16px; cursor: pointer; min-height: 84px; transition: opacity .15s, border-color .15s, background-color .15s; }
+.node:hover { background: color-mix(in oklab, var(--t-foreground) 3%, var(--t-card)); }
+.node .n { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.node[aria-pressed="true"] { border-color: color-mix(in oklab, var(--t-foreground) 40%, transparent); box-shadow: 0 0 0 1px color-mix(in oklab, var(--t-foreground) 40%, transparent); }
+.node.dim { opacity: .35; }
+
+.detail { margin-top: 14px; padding: 20px; display: grid; gap: 14px; }
+.detail .top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.detail .top h3 { font-size: 16px; }
+.detail dl { margin: 0; display: grid; grid-template-columns: 140px 1fr; gap: 10px 16px; align-items: baseline; font-size: 14px; line-height: 1.55; }
+.detail dt { color: var(--t-muted-foreground); }
+.detail dd { margin: 0; }
+.detail ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.detail li code, .detail dd > code { background: var(--t-code-background); border-radius: var(--r-sm); padding: 2px 6px; }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.bar .spacer { flex: 1; }
+.readout { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.box { padding: 14px 16px; min-width: 0; }
+.box .k { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.box output { display: block; font-family: var(--t-font-mono); font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; min-height: 3.2em; color: var(--t-muted-foreground); }
+.kbd { font-size: 13px; color: var(--t-muted-foreground); margin-top: 10px; line-height: 1.5; }
+
+ol.plan { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; }
+ol.plan li { counter-increment: s; display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--t-border); line-height: 1.55; }
+ol.plan li:first-child { border-top: 0; padding-top: 4px; }
+ol.plan li::before { content: counter(s); color: var(--t-muted-foreground); font-weight: 500; font-variant-numeric: tabular-nums; }
+ol.plan b { font-weight: 600; }
+@media (max-width: 560px) {
+  .readout { grid-template-columns: 1fr; }
+  .detail dl { grid-template-columns: 1fr; gap: 2px 0; }
+  .detail dd { margin-bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .node { transition: none; } }
+/*EXTRA_CSS*/
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title"></h1>
+  <p class="lead" id="lead"></p>
+
+  <section aria-labelledby="h-map">
+    <h2 id="h-map"></h2>
+    <p class="hint" id="map-hint"></p>
+    <div class="seg" role="group" aria-label="Show only parts with this verdict" id="filter"></div>
+    <div class="flow" id="map"></div>
+  </section>
+
+  <!--SECTIONS-->
+
+  <section aria-labelledby="h-plan" id="plan-section">
+    <h2 id="h-plan"></h2>
+    <ol class="plan" id="plan"></ol>
+  </section>
+</div>
+
+<script>
+const DATA = /*DATA*/;
+if (!getComputedStyle(document.documentElement).getPropertyValue('--background').trim()) document.documentElement.classList.add('standalone');
+(() => {
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+};
+const rich = (target, text) => {
+  text.split('`').forEach((part, i) => { if (part) target.append(i % 2 ? el('code', '', part) : part); });
+  return target;
+};
+const V = Object.fromEntries(DATA.verdicts.map(v => [v.id, v]));
+const L = {what: 'What it does', forTarget: 'Verdict', inTarget: 'In the target today', files: 'Source files', ...DATA.labels};
+const badge = p => el('span', 'badge ' + V[p.verdict].tone, V[p.verdict].label);
+const pressed = (b, on) => b.setAttribute('aria-pressed', String(on));
+const detail = el('div', 'card detail');
+detail.setAttribute('aria-live', 'polite');
+const nodes = new Map(), filters = new Map(), stepEls = [];
+let current = DATA.parts.find(p => p.id === DATA.initial) || DATA.parts[0], filter = null;
+
+$('title').textContent = DATA.title;
+rich($('lead'), DATA.lead);
+$('h-map').textContent = DATA.mapTitle || 'How it works';
+rich($('map-hint'), DATA.mapHint || 'Each row is one step. Select a part to see what it does.');
+
+DATA.verdicts.forEach(v => {
+  const b = el('button', 'seg-item', v.label);
+  b.type = 'button';
+  b.append(el('span', 'count', DATA.parts.filter(p => p.verdict === v.id).length));
+  b.addEventListener('click', () => { filter = filter === v.id ? null : v.id; paint(); });
+  filters.set(v.id, b);
+  $('filter').append(b);
+});
+$('filter').hidden = DATA.verdicts.length < 2;
+
+DATA.steps.forEach((name, i) => {
+  const step = el('div', 'step'), h = el('h3'), cards = el('div', 'cards');
+  h.append(el('span', '', i + 1), name);
+  DATA.parts.filter(p => p.step === i).forEach(p => {
+    const b = el('button', 'card node');
+    b.type = 'button';
+    b.append(el('span', 'n', p.name), badge(p));
+    b.addEventListener('click', () => { current = p; if (p.verdict !== filter) filter = null; paint(); });
+    nodes.set(p, b);
+    cards.append(b);
+  });
+  step.append(h, cards);
+  stepEls.push(step);
+  if (i) {
+    const a = el('div', 'arrow');
+    a.setAttribute('aria-hidden', 'true');
+    a.innerHTML = '<svg viewBox="0 0 16 28"><path d="M8 2v22M3 19l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    $('map').append(a);
+  }
+  $('map').append(step);
+});
+
+function row(dl, label, value, mono) {
+  if (!value || !value.length) return;
+  const dd = el('dd', mono ? 'mono' : '');
+  if (Array.isArray(value)) {
+    const ul = el('ul');
+    value.forEach(f => ul.appendChild(el('li')).append(el('code', '', f)));
+    dd.append(ul);
+  } else if (mono) dd.textContent = value;
+  else rich(dd, value);
+  dl.append(el('dt', '', label), dd);
+}
+function paint() {
+  nodes.forEach((b, p) => { pressed(b, p === current); b.classList.toggle('dim', !!filter && p.verdict !== filter); });
+  filters.forEach((b, id) => pressed(b, id === filter));
+  const top = el('div', 'top'), dl = el('dl');
+  top.append(el('h3', '', current.name), badge(current));
+  row(dl, L.what, current.what);
+  row(dl, L.forTarget, current.forTarget);
+  row(dl, L.inTarget, current.inTarget, true);
+  row(dl, L.files, current.files);
+  detail.replaceChildren(top, dl);
+  stepEls[current.step].append(detail);
+}
+paint();
+
+const plan = DATA.plan && DATA.plan.items || [];
+$('plan-section').hidden = !plan.length;
+$('h-plan').textContent = DATA.plan && DATA.plan.title || 'Next steps';
+plan.forEach(it => {
+  const s = el('span');
+  if (it.title) s.append(el('b', '', it.title + ' '));
+  $('plan').appendChild(el('li')).append(rich(s, it.text));
+});
+})();
+</script>
+<!--SECTION_SCRIPTS-->
+</body>
+</html>

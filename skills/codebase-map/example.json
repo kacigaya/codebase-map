@@ -1,0 +1,145 @@
+{
+  "title": "Example app, mapped for Target app",
+  "lead": "A placeholder map that shows the data format. Example app is a small web service; Target app is the project that may take its code. Replace every value with real, verified content.",
+  "mapTitle": "How Example app works",
+  "mapHint": "Each row is one step. Select a part to see what it does and what Target app can do with it.",
+  "steps": [
+    "Receive a request",
+    "Apply the rules",
+    "Store the data",
+    "Respond"
+  ],
+  "verdicts": [
+    { "id": "port", "label": "Port", "tone": "success" },
+    { "id": "rewrite", "label": "Port the idea", "tone": "warning" },
+    { "id": "have", "label": "Target has it", "tone": "info" },
+    { "id": "blocked", "label": "Breaks rules", "tone": "destructive" }
+  ],
+  "labels": {
+    "what": "What it does",
+    "forTarget": "For Target app",
+    "inTarget": "In Target app today",
+    "files": "Example app files"
+  },
+  "initial": "rules",
+  "parts": [
+    {
+      "id": "router",
+      "step": 0,
+      "name": "Routing",
+      "verdict": "have",
+      "what": "Matches the URL and the method to a handler. Unknown routes get a 404 response.",
+      "forTarget": "Not needed. Target app has its own router.",
+      "inTarget": "server/routes.ts",
+      "files": ["src/http/router.ts:10-64"]
+    },
+    {
+      "id": "auth",
+      "step": 0,
+      "name": "Session check",
+      "verdict": "rewrite",
+      "what": "Reads the session cookie and loads the user. A missing or expired session ends the request with 401.",
+      "forTarget": "Port the idea. Target app uses tokens, not cookies, so the check needs new code.",
+      "inTarget": "server/auth/token.ts",
+      "files": ["src/http/session.ts:5-42"]
+    },
+    {
+      "id": "tracking",
+      "step": 0,
+      "name": "Usage tracking",
+      "verdict": "blocked",
+      "what": "Sends each request path and user ID to a third-party analytics service.",
+      "forTarget": "Target app sends no data to third parties.",
+      "inTarget": "None",
+      "files": ["src/http/analytics.ts:1-30"]
+    },
+    {
+      "id": "validate",
+      "step": 1,
+      "name": "Input validation",
+      "verdict": "port",
+      "what": "Checks each field against a schema. All errors are returned together, with the field name of each error.",
+      "forTarget": "Port. Target app checks only the first error.",
+      "inTarget": "server/validate.ts",
+      "files": ["src/rules/schema.ts:12-90"]
+    },
+    {
+      "id": "rules",
+      "step": 1,
+      "name": "Pricing rules",
+      "verdict": "port",
+      "what": "Calculates the price from the plan, the quantity, and the discount codes. Codes apply in a fixed order, and the total never goes below zero.",
+      "forTarget": "Port. This is the main reason to take code from Example app. Keep its unit tests.",
+      "inTarget": "None",
+      "files": ["src/rules/pricing.ts:20-140", "src/rules/pricing.test.ts"]
+    },
+    {
+      "id": "limits",
+      "step": 1,
+      "name": "Rate limits",
+      "verdict": "have",
+      "what": "Allows 60 requests per minute for each user and returns 429 after that.",
+      "forTarget": "Not needed. Target app limits requests at its proxy.",
+      "inTarget": "proxy/limits.conf",
+      "files": ["src/rules/limits.ts:8-35"]
+    },
+    {
+      "id": "models",
+      "step": 2,
+      "name": "Data model",
+      "verdict": "rewrite",
+      "what": "Defines users, plans, and orders. An order keeps a copy of the price at the time of purchase.",
+      "forTarget": "Port the idea. Copy the price snapshot into Target app's own tables.",
+      "inTarget": "db/schema.sql",
+      "files": ["src/data/models.ts:1-75"]
+    },
+    {
+      "id": "cache",
+      "step": 2,
+      "name": "Plan cache",
+      "verdict": "port",
+      "what": "Keeps plans in memory for five minutes, so most requests skip the database.",
+      "forTarget": "Port. It is small and has no dependencies.",
+      "inTarget": "None",
+      "files": ["src/data/cache.ts:3-40"]
+    },
+    {
+      "id": "backup",
+      "step": 2,
+      "name": "Nightly export",
+      "verdict": "blocked",
+      "what": "Writes all orders, with customer emails, to a shared storage bucket every night.",
+      "forTarget": "Target app does not copy personal data outside its database.",
+      "inTarget": "None",
+      "files": ["src/jobs/export.ts:1-55"]
+    },
+    {
+      "id": "errors",
+      "step": 3,
+      "name": "Error responses",
+      "verdict": "port",
+      "what": "Turns every error into one JSON shape with a code, a message, and the request ID.",
+      "forTarget": "Port. Target app returns plain text errors today.",
+      "inTarget": "server/errors.ts",
+      "files": ["src/http/errors.ts:4-48"]
+    },
+    {
+      "id": "email",
+      "step": 3,
+      "name": "Receipt email",
+      "verdict": "rewrite",
+      "what": "Renders a receipt from a template and sends it after a successful order.",
+      "forTarget": "Port the template. Target app sends email through its own queue.",
+      "inTarget": "server/mail/queue.ts",
+      "files": ["src/mail/receipt.ts:1-60", "templates/receipt.html"]
+    }
+  ],
+  "plan": {
+    "title": "Order of work for Target app",
+    "items": [
+      { "title": "Pricing rules.", "text": "Port `pricing.ts` and its tests first, because the other steps use the price." },
+      { "title": "Validation and errors.", "text": "Port the schema check and the JSON error shape together." },
+      { "title": "Leave out.", "text": "Usage tracking and the nightly export." }
+    ]
+  }
+}
