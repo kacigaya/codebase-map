@@ -7,7 +7,6 @@
 <style>
 /*FONTS*/
 :root {
-  color-scheme: light dark;
   --t-background: var(--background, #ffffff);
   --t-foreground: var(--foreground, #262626);
   --t-card: var(--card, #ffffff);
@@ -71,6 +70,7 @@
   --syn-function: #d2a8ff;
 }
 :root[data-theme="light"] { color-scheme: light; }
+html.standalone { color-scheme: light dark; }
 html.standalone body { margin: 0; padding: 32px 16px 56px; background: var(--t-background); color: var(--t-foreground); }
 :root {
   --font-ui: /*FONT_STACK*/;
