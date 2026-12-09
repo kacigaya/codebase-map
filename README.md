@@ -25,22 +25,6 @@
   </a>
 </p>
 
-## What it does
-
-| Part of the page   | Shows                                                                                 |
-| ------------------ | ------------------------------------------------------------------------------------- |
-| **Steps**          | 3 to 6 rows in flow order, such as "Receive a request" and "Store the data"            |
-| **Parts**          | 12 to 20 cards, one for each piece of the code, at most 6 for each step               |
-| **Verdicts**       | A badge on each card that answers your question, such as "Port" or "Breaks rules"      |
-| **Filter**         | One button for each verdict, with a count; select one to dim the other parts           |
-| **Detail panel**   | What the selected part does, what to do with it, the target file, and the source lines |
-| **Plan**           | Optional ordered next steps under the map                                             |
-| **Demos**          | Optional interactive sections that run a JavaScript port of a key algorithm            |
-
-The question decides the verdicts. With a target project, verdicts are about porting: "Port",
-"Port the idea", "Target has it", "Breaks rules". Without one, the agent picks verdicts such as
-"Core", "Support", "Risk", or "Dead code".
-
 ## Install
 
 ```bash
@@ -61,6 +45,22 @@ ln -s ~/src/codebase-map/skills/codebase-map ~/.codex/skills/codebase-map
 ```
 
 The skill needs Python 3 to build the page. It has no other dependencies.
+
+## What it does
+
+| Part of the page   | Shows                                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------- |
+| **Steps**          | 3 to 6 rows in flow order, such as "Receive a request" and "Store the data"            |
+| **Parts**          | 12 to 20 cards, one for each piece of the code, at most 6 for each step               |
+| **Verdicts**       | A badge on each card that answers your question, such as "Port" or "Breaks rules"      |
+| **Filter**         | One button for each verdict, with a count; select one to dim the other parts           |
+| **Detail panel**   | What the selected part does, what to do with it, the target file, and the source lines |
+| **Plan**           | Optional ordered next steps under the map                                             |
+| **Demos**          | Optional interactive sections that run a JavaScript port of a key algorithm            |
+
+The question decides the verdicts. With a target project, verdicts are about porting: "Port",
+"Port the idea", "Target has it", "Breaks rules". Without one, the agent picks verdicts such as
+"Core", "Support", "Risk", or "Dead code".
 
 ## Usage
 
