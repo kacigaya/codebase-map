@@ -95,7 +95,7 @@ p { margin: 0; line-height: 1.55; font-size: 14px; }
 .lead { color: var(--t-muted-foreground); font-size: 15px; text-wrap: pretty; }
 section { margin-top: 48px; }
 .hint { color: var(--t-muted-foreground); font-size: 14px; line-height: 1.55; margin-bottom: 16px; text-wrap: pretty; }
-#title, #lead, #h-map, #map-hint, .kbd { text-align: center; text-wrap: balance; }
+#title, #lead, #h-map, #map-hint, #kbd { text-align: center; text-wrap: balance; }
 #filter { display: flex; justify-content: center; width: fit-content; margin-inline: auto; }
 code, .mono { font-family: var(--t-font-mono); font-size: 12px; }
 button { font: inherit; color: inherit; }
@@ -199,7 +199,9 @@ ol.plan b { font-weight: 700; }
 }
 @media print {
   html.standalone body { padding: 0; background: none; }
-  #filter, .kbd, .skip, .more, .copy, .detail.live { display: none !important; }
+  #filter, #kbd, .skip, .more, .copy, .detail.live { display: none !important; }
+  .step[hidden] { display: block !important; }
+  .node[hidden], .arrow[hidden]:not(:first-child) { display: flex !important; }
   .snippet pre { max-height: none; overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; }
   .print-only { display: grid; gap: 10px; margin-top: 12px; }
   .card, .detail, ol.plan li { break-inside: avoid; box-shadow: none; }
@@ -262,7 +264,13 @@ detail.id = 'detail';
 detail.setAttribute('role', 'region');
 detail.setAttribute('aria-label', 'Part details');
 const nodes = new Map(), filters = new Map(), stepEls = [], arrows = [], order = [];
-const fromHash = () => DATA.parts.find(p => p.id === decodeURIComponent(location.hash.slice(1)));
+const fromHash = () => {
+  const hash = location.hash.slice(1);
+  if (!hash.startsWith('part-')) return;
+  let id;
+  try { id = decodeURIComponent(hash.slice(5)); } catch { return; }
+  return DATA.parts.find(p => p.id === id);
+};
 let current = fromHash() || DATA.parts.find(p => p.id === DATA.initial) || DATA.parts[0], filter = null;
 const say = text => { $('status').textContent = text; };
 
@@ -411,7 +419,7 @@ function select(p, focus) {
   current = p;
   if (filter && p.verdict !== filter) filter = null;
   paint();
-  history.replaceState(null, '', '#' + encodeURIComponent(p.id));
+  history.replaceState(null, '', '#part-' + encodeURIComponent(p.id));
   say(`${p.name}, ${V[p.verdict].label}. Step ${p.step + 1}: ${DATA.steps[p.step]}.`);
   if (focus) nodes.get(p).focus();
   const r = detail.getBoundingClientRect();

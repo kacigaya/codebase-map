@@ -29,7 +29,7 @@ The top level must be an object.
 | `steps` | list of strings | yes | 3 to 6 step names in flow order, each a short action, such as "Receive a request". Every step must have at least one part. |
 | `verdicts` | list of objects | yes | 2 to 5 verdicts. See [Verdict](#verdict). |
 | `parts` | list of objects | yes | 12 to 20 parts, at most 6 per step. See [Part](#part). |
-| `initial` | string | no | The `id` of the part that opens first. If it is missing, the first part opens. A link that ends in `#<part id>` opens that part instead. |
+| `initial` | string | no | The `id` of the part that opens first. If it is missing, the first part opens. A link that ends in `#part-<id>` opens that part instead. |
 | `labels` | object | no | Replaces the labels of the detail panel. See [Labels](#labels). |
 | `plan` | object | no | An ordered list of next steps under the map. See [Plan](#plan). |
 | `mapTitle` | string | no | Heading of the map. Default: "How it works". |
