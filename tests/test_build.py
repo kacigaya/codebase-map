@@ -40,7 +40,7 @@ class BuildTest(unittest.TestCase):
         self.assertIn("wrote", run.stdout)
         page = out.read_text()
         self.assertIn(f"<title>{EXAMPLE['title']}</title>", page)
-        self.assertEqual(page.count("@font-face"), 3)
+        self.assertEqual(page.count("@font-face"), 4)
         self.assertNotRegex(page, r"/\*[A-Z_]+\*/|<!--[A-Z_]+-->")
 
     def test_invalid_data_lists_errors(self):

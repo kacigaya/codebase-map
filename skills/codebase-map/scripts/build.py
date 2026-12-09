@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
-WEIGHTS = {"regular": 400, "medium": 500, "semibold": 600}
+WEIGHTS = {"regular": 400, "medium": 500, "semibold": 600, "bold": 700}
 TONES = ["success", "warning", "info", "destructive", "neutral"]
 BLOCK = r"<style[^>]*>(.*?)</style>|(<script\b[^>]*>.*?</script>)"
 
