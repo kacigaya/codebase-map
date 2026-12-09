@@ -53,8 +53,9 @@ The skill needs Python 3 to build the page. It has no other dependencies.
 | **Steps**          | 3 to 6 rows in flow order, such as "Receive a request" and "Store the data"            |
 | **Parts**          | 12 to 20 cards, one for each piece of the code, at most 6 for each step               |
 | **Verdicts**       | A badge on each card that answers your question, such as "Port" or "Breaks rules"      |
-| **Filter**         | One button for each verdict, with a count; select one to dim the other parts           |
+| **Filter**         | One button for each verdict, with a count; select one to hide the other parts          |
 | **Detail panel**   | What the selected part does, what to do with it, the target file, and the source lines |
+| **Key code**       | Optional source lines in the detail panel, with syntax colours and a Copy button        |
 | **Plan**           | Optional ordered next steps under the map                                             |
 | **Demos**          | Optional interactive sections that run a JavaScript port of a key algorithm            |
 
