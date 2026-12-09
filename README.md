@@ -2,7 +2,7 @@
   <img src="assets/icon.svg" alt="codebase-map logo" width="140">
 </p>
 
-<h1 align="center">codebase-map</h1>
+<h1 align="center">Codebase Map</h1>
 
 <p align="center">
   <strong>Agent skill that explains a codebase as one interactive HTML page.</strong><br>
