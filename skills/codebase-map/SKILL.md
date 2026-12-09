@@ -1,6 +1,8 @@
 ---
 name: codebase-map
 description: Scan a codebase with parallel subagents and explain it as a self-contained interactive HTML map. The map shows steps, parts, and a verdict for each part, with optional hands-on demos of its key algorithms. Use when the user wants to understand a repo, port features from another project, or says "codebase map", "map this repo", or "explain this codebase with an interactive HTML".
+metadata:
+  author: Gaya KACI
 ---
 
 # Codebase map

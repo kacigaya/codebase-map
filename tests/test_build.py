@@ -129,9 +129,10 @@ class SkillFileTest(unittest.TestCase):
         text = (SKILL / "SKILL.md").read_text()
         match = re.match(r"---\n(.*?)\n---\n", text, re.S)
         self.assertIsNotNone(match)
-        fields = dict(line.split(": ", 1) for line in match.group(1).splitlines())
+        fields = dict(line.split(": ", 1) for line in match.group(1).splitlines() if ": " in line and not line.startswith(" "))
         self.assertEqual(fields.get("name"), "codebase-map")
         self.assertGreater(len(fields.get("description", "").strip()), 20)
+        self.assertIn("metadata:\n  author: Gaya KACI", match.group(1))
 
     def test_named_paths_exist(self):
         text = (SKILL / "SKILL.md").read_text()
