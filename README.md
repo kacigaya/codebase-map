@@ -17,8 +17,12 @@
 </p>
 
 <p align="center">
-  <a href="https://kacigaya.github.io/codebase-map/"><img src="docs/images/example-light.png" alt="A codebase map of an example app, in light mode" width="560"></a><br>
-  <a href="https://kacigaya.github.io/codebase-map/"><strong>Open the live example</strong></a>
+  <a href="https://kacigaya.github.io/codebase-map/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Open_the_live_example-%E2%86%92.svg?variant=default&amp;size=default&amp;logo=ri:RiGlobalLine&amp;mode=dark">
+      <img alt="Open the live example" src="https://shieldcn.dev/badge/Open_the_live_example-%E2%86%92.svg?variant=default&amp;size=default&amp;logo=ri:RiGlobalLine&amp;mode=light">
+    </picture>
+  </a>
 </p>
 
 ## What it does
