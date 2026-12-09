@@ -10,10 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://skills.sh/kacigaya/codebase-map"><img alt="skills.sh" src="https://skills.sh/b/kacigaya/codebase-map"></a>
+  <a href="#install"><img alt="Agent Skill for skills.sh" src="https://shieldcn.dev/badge/Agent_Skill-skills.sh-171717.svg?variant=secondary&amp;logo=vercel"></a>
   <a href="https://www.python.org"><img alt="Python 3" src="https://shieldcn.dev/badge/Python-3-3776ab.svg?variant=secondary&amp;logo=python"></a>
   <a href="https://nodejs.org"><img alt="Node.js 22.20+" src="https://shieldcn.dev/badge/Node.js-22.20%2B-5fa04e.svg?variant=secondary&amp;logo=nodedotjs"></a>
-  <a href="https://github.com/kacigaya/codebase-map/actions/workflows/ci.yml"><img alt="CI status" src="https://shieldcn.dev/github/ci/kacigaya/codebase-map.svg?variant=secondary&amp;workflow=ci.yml"></a>
   <a href="https://github.com/kacigaya/codebase-map/blob/main/LICENSE"><img alt="MIT License" src="https://shieldcn.dev/github/license/kacigaya/codebase-map.svg?variant=secondary"></a>
 </p>
 
