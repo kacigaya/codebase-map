@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
-WEIGHTS = {"regular": 400, "medium": 500, "semibold": 600, "bold": 700}
+WEIGHTS = {"regular": 400, "medium": 500, "bold": 700}
 TONES = ["success", "warning", "info", "destructive", "neutral"]
 BLOCK = r"<style[^>]*>(.*?)</style>|(<script\b[^>]*>.*?</script>)"
 
@@ -63,6 +63,14 @@ def validate(data):
         files = p.get("files", [])
         if not isinstance(files, list) or not all(isinstance(f, str) for f in files):
             errors.append(f"part {pid!r}: files must be a list of strings")
+        code = p.get("code")
+        if code is not None and not (
+            isinstance(code, dict)
+            and isinstance(code.get("text"), str)
+            and code["text"].strip()
+            and all(isinstance(code.get(key, ""), str) for key in ("file", "lang"))
+        ):
+            errors.append(f"part {pid!r}: code must be {{file, lang, text}} with non-empty text")
     for i, name in enumerate(steps):
         if not any(p.get("step") == i for p in parts):
             errors.append(f"step {i} ({name!r}) has no parts")

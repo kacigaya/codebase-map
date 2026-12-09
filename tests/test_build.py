@@ -40,7 +40,7 @@ class BuildTest(unittest.TestCase):
         self.assertIn("wrote", run.stdout)
         page = out.read_text()
         self.assertIn(f"<title>{EXAMPLE['title']}</title>", page)
-        self.assertEqual(page.count("@font-face"), 4)
+        self.assertEqual(page.count("@font-face"), 3)
         self.assertNotRegex(page, r"/\*[A-Z_]+\*/|<!--[A-Z_]+-->")
 
     def test_invalid_data_lists_errors(self):
@@ -53,6 +53,9 @@ class BuildTest(unittest.TestCase):
             "list verdict": (lambda d: d["parts"][0].update(verdict=["port"]), "unknown verdict ['port']"),
             "object initial": (lambda d: d.update(initial={"id": "rules"}), "initial {'id': 'rules'} is not a part id"),
             "non-string hint": (lambda d: d.update(mapHint=True), "mapHint must be a string"),
+            "empty code": (lambda d: d["parts"][0].update(code={"text": " "}), "code must be {file, lang, text} with non-empty text"),
+            "string code": (lambda d: d["parts"][0].update(code="x = 1"), "code must be {file, lang, text}"),
+            "non-string lang": (lambda d: d["parts"][0].update(code={"text": "x", "lang": 3}), "code must be {file, lang, text}"),
         }
         for name, (change, message) in cases.items():
             with self.subTest(name):

@@ -75,12 +75,13 @@ Write `<scratch>/map-data.json`:
 | `title`, `lead` | Name the source and the question. The lead is one or two sentences. |
 | `steps` | 3 to 6 names in flow order, each a short action: "Receive a request", "Store the data". |
 | `verdicts` | 2 to 5 of `{id, label, tone}`. The label is two words at most. The tone is `success`, `warning`, `info`, `destructive`, or `neutral`. |
-| `parts` | 12 to 20 of `{id, step, name, verdict, what, forTarget, inTarget, files}`, at most 6 per step. `step` is an index into `steps`. Merge a small part into a related part and name it in the text. |
+| `parts` | 12 to 20 of `{id, step, name, verdict, what, forTarget, inTarget, files, code}`, at most 6 per step. `step` is an index into `steps`. Merge a small part into a related part and name it in the text. |
 | `what` | What the part does. Two or three short sentences. |
 | `forTarget` | The action first, then the reason: "Port. It has no dependencies." |
 | `inTarget` | The target file that does this today, or "None". |
 | `files` | Verified source `file:line` references. |
-| Optional | `labels` renames the four detail rows. `initial` is the part that opens first; use the part that best answers the question. `plan` is `{title, items: [{title, text}]}` for ordered next steps. `mapTitle` and `mapHint` replace the map heading and its hint. |
+| `code` | Optional `{file, text}`: up to 20 verified lines that show how the part works. Add it only where the lines help the reader decide. |
+| Optional | `labels` renames the detail rows. `initial` is the part that opens first; use the part that best answers the question. `plan` is `{title, items: [{title, text}]}` for ordered next steps. `mapTitle` and `mapHint` replace the map heading and its hint. |
 
 Write plain English in short sentences. Put identifiers in backticks; they show as code. Every field, its type, and its validation rule: `references/data-format.md`.
 

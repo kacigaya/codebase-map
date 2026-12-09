@@ -61,7 +61,11 @@
       "what": "Checks each field against a schema. All errors are returned together, with the field name of each error.",
       "forTarget": "Port. Target app checks only the first error.",
       "inTarget": "server/validate.ts",
-      "files": ["src/rules/schema.ts:12-90"]
+      "files": ["src/rules/schema.ts:12-90"],
+      "code": {
+        "file": "src/rules/schema.ts:84-87",
+        "text": "const result = schema.safeParse(body);\nif (!result.success) {\n  return error(400, \"invalid_body\", result.error.issues);\n}"
+      }
     },
     {
       "id": "rules",
@@ -71,7 +75,11 @@
       "what": "Calculates the price from the plan, the quantity, and the discount codes. Codes apply in a fixed order, and the total never goes below zero.",
       "forTarget": "Port. This is the main reason to take code from Example app. Keep its unit tests.",
       "inTarget": "None",
-      "files": ["src/rules/pricing.ts:20-140", "src/rules/pricing.test.ts"]
+      "files": ["src/rules/pricing.ts:20-140", "src/rules/pricing.test.ts"],
+      "code": {
+        "file": "src/rules/pricing.ts:20-28",
+        "text": "// Codes apply in a fixed order; the total never goes below zero.\nexport function price(plan: Plan, qty: number, codes: string[]): number {\n  let total = plan.unitPrice * qty;\n  for (const rule of DISCOUNT_ORDER) {\n    const code = codes.find(c => rule.matches(c));\n    if (code) total = rule.apply(total, code);\n  }\n  return Math.max(0, Math.round(total * 100) / 100);\n}"
+      }
     },
     {
       "id": "limits",
