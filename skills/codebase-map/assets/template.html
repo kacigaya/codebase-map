@@ -90,10 +90,10 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--t-ring
 .card { border: 1px solid var(--t-border); border-radius: var(--r-xl); background: var(--t-card); box-shadow: var(--shadow-xs); }
 
 .flow { margin-top: 24px; }
-.step { width: min(100%, calc(var(--n) * 200px + (var(--n) - 1) * 12px)); margin-inline: auto; }
+.step { width: min(100%, calc(max(2, var(--n)) * 212px - 12px)); margin-inline: auto; }
 .step > h3 { display: flex; align-items: baseline; justify-content: center; gap: 10px; font-size: 15px; margin-bottom: 14px; }
 .step > h3 span { color: var(--t-muted-foreground); font-weight: 500; font-variant-numeric: tabular-nums; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
 .arrow { display: flex; justify-content: center; height: 48px; align-items: center; color: var(--t-muted-foreground); opacity: .7; }
 .arrow svg { width: 16px; height: 28px; }
 .node { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 10px; text-align: left; padding: 14px 16px; cursor: pointer; min-height: 84px; transition: opacity .15s, border-color .15s, background-color .15s; }
@@ -102,7 +102,7 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--t-ring
 .node[aria-pressed="true"] { border-color: color-mix(in oklab, var(--t-foreground) 40%, transparent); box-shadow: 0 0 0 1px color-mix(in oklab, var(--t-foreground) 40%, transparent); }
 .node.dim { opacity: .35; }
 
-.detail { margin-top: 14px; padding: 20px; display: grid; gap: 14px; }
+.detail { margin-top: 14px; padding: 20px; display: grid; gap: 14px; container-type: inline-size; }
 .detail .top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .detail .top h3 { font-size: 16px; }
 .detail dl { margin: 0; display: grid; grid-template-columns: 140px 1fr; gap: 10px 16px; align-items: baseline; font-size: 14px; line-height: 1.55; }
@@ -126,6 +126,8 @@ ol.plan li::before { content: counter(s); color: var(--t-muted-foreground); font
 ol.plan b { font-weight: 700; }
 @media (max-width: 560px) {
   .readout { grid-template-columns: 1fr; }
+}
+@container (max-width: 400px) {
   .detail dl { grid-template-columns: 1fr; gap: 2px 0; }
   .detail dd { margin-bottom: 10px; }
 }
