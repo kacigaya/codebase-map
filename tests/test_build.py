@@ -21,7 +21,7 @@ class BuildTest(unittest.TestCase):
 
     def build(self, data, *args):
         src = self.tmp / "data.json"
-        src.write_text(data if isinstance(data, str) else json.dumps(data))
+        src.write_text(data if isinstance(data, str) else json.dumps(data), encoding="utf-8")
         out = self.tmp / "out.html"
         run = subprocess.run(
             [sys.executable, "-I", str(BUILD), str(src), "-o", str(out), *args],
@@ -50,6 +50,9 @@ class BuildTest(unittest.TestCase):
             "unknown verdict": (lambda d: d["parts"][0].update(verdict="nope"), "unknown verdict 'nope'"),
             "empty step": (lambda d: d["steps"].append("Unused step"), "step 4 ('Unused step') has no parts"),
             "duplicate id": (lambda d: d["parts"][1].update(id=d["parts"][0]["id"]), "id must be a unique non-empty string"),
+            "list verdict": (lambda d: d["parts"][0].update(verdict=["port"]), "unknown verdict ['port']"),
+            "object initial": (lambda d: d.update(initial={"id": "rules"}), "initial {'id': 'rules'} is not a part id"),
+            "non-string hint": (lambda d: d.update(mapHint=True), "mapHint must be a string"),
         }
         for name, (change, message) in cases.items():
             with self.subTest(name):
@@ -82,6 +85,16 @@ class BuildTest(unittest.TestCase):
         page = out.read_text()
         template = (SKILL / "assets" / "template.html").read_text()
         self.assertEqual(page.count("</script>"), template.count("</script>"))
+        line = re.search(r"^const DATA = (.*);$", page, re.M).group(1)
+        self.assertEqual(json.loads(line), data)
+
+    def test_utf8_and_tokens_in_data(self):
+        title = "Café — 日本語 /*DATA*/ <!--SECTIONS-->"
+        data = self.invalid(lambda d: d.update(title=title))
+        run, out = self.build(json.dumps(data, ensure_ascii=False))
+        self.assertEqual(run.returncode, 0, run.stderr)
+        page = out.read_text(encoding="utf-8")
+        self.assertIn("<title>Café — 日本語 /*DATA*/ &lt;!--SECTIONS--&gt;</title>", page)
         line = re.search(r"^const DATA = (.*);$", page, re.M).group(1)
         self.assertEqual(json.loads(line), data)
 

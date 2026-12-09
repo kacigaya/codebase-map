@@ -52,7 +52,7 @@ def validate(data):
         pid = unique("part", p, part_ids)
         if type(p.get("step")) is not int or not 0 <= p["step"] < len(steps):
             errors.append(f"part {pid!r}: step must be an index from 0 to {len(steps) - 1}")
-        if p.get("verdict") not in verdict_ids:
+        if not isinstance(p.get("verdict"), str) or p["verdict"] not in verdict_ids:
             errors.append(f"part {pid!r}: unknown verdict {p.get('verdict')!r}")
         for key in ("name", "what"):
             if not isinstance(p.get(key), str) or not p[key]:
@@ -66,8 +66,11 @@ def validate(data):
     for i, name in enumerate(steps):
         if not any(p.get("step") == i for p in parts):
             errors.append(f"step {i} ({name!r}) has no parts")
-    if data.get("initial") and data["initial"] not in part_ids:
+    if data.get("initial") is not None and (not isinstance(data["initial"], str) or data["initial"] not in part_ids):
         errors.append(f"initial {data['initial']!r} is not a part id")
+    for key in ("mapTitle", "mapHint"):
+        if not isinstance(data.get(key, ""), str):
+            errors.append(f"{key} must be a string")
     if not isinstance(data.get("labels", {}), dict):
         errors.append("labels must be an object")
     plan = data.get("plan")
@@ -102,7 +105,7 @@ def main():
     args = ap.parse_args()
 
     try:
-        data = json.loads(Path(args.data).read_text())
+        data = json.loads(Path(args.data).read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
         sys.exit(f"cannot read {args.data}: {e}")
     errors = validate(data)
@@ -116,9 +119,9 @@ def main():
         print(f"warning: {len(data['parts'])} parts; merge down to 20 or fewer", file=sys.stderr)
 
     faces = "" if args.no_fonts else font_faces()
-    body, styles, scripts = split_sections(Path(args.sections).read_text()) if args.sections else ("", "", "")
-    page = (ASSETS / "template.html").read_text()
-    for token, value in {
+    body, styles, scripts = split_sections(Path(args.sections).read_text(encoding="utf-8")) if args.sections else ("", "", "")
+    page = (ASSETS / "template.html").read_text(encoding="utf-8")
+    subs = {
         "/*TITLE*/": html.escape(data["title"]),
         "/*FONTS*/": faces,
         "/*FONT_STACK*/": "MapFont, var(--t-font-sans)" if faces else "var(--t-font-sans)",
@@ -126,10 +129,12 @@ def main():
         "<!--SECTIONS-->": body,
         "<!--SECTION_SCRIPTS-->": scripts,
         "/*DATA*/": json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"),
-    }.items():
-        assert page.count(token) == 1, token
-        page = page.replace(token, value)
-    Path(args.out).write_text(page)
+    }
+    for token in subs:
+        if page.count(token) != 1:
+            sys.exit(f"template must contain {token} exactly once")
+    page = re.sub("|".join(map(re.escape, subs)), lambda m: subs[m[0]], page)
+    Path(args.out).write_text(page, encoding="utf-8")
     print(f"wrote {args.out} ({len(page) // 1024} KB, {len(data['parts'])} parts, {len(data['steps'])} steps)")
 
 

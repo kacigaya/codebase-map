@@ -20,7 +20,7 @@ python3 -I skills/codebase-map/scripts/build.py skills/codebase-map/assets/examp
 
 ## Rebuild the screenshots
 
-If you change `assets/template.html` or `assets/example.json`, rebuild the screenshots in `docs/images/`. Build into a temporary folder, not the repo:
+If you change `skills/codebase-map/assets/template.html` or `skills/codebase-map/assets/example.json`, rebuild the screenshots in `docs/images/`. Build into a temporary folder, not the repo:
 
 ```sh
 out=$(mktemp -d)
@@ -37,7 +37,7 @@ Open both images and check them before you commit.
 
 - `build.py` and the tests use the Python standard library only.
 - Do not change the template to fit one project. A change to `template.html` must help every map.
-- If you change the data format, update `scripts/build.py` validation, `assets/example.json`, `references/data-format.md`, and the tests together.
+- If you change the data format, update these together: the validation in `skills/codebase-map/scripts/build.py`, `skills/codebase-map/assets/example.json`, `skills/codebase-map/references/data-format.md`, and the tests.
 - Keep `SKILL.md` short and in plain English.
 
 Design rules for the template and for demos, from `SKILL.md`:
