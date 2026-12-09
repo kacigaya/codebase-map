@@ -7,7 +7,14 @@ description: Scan a codebase with parallel subagents and explain it as a self-co
 
 One page: 3 to 6 steps from top to bottom, the parts of each step as cards, a verdict badge on each card, and a detail panel under the selected row.
 
-`build.py` fills `template.html` from a data JSON file. `example.json` shows the data shape; copy the shape, not the content. Do not edit the template for one project. `fonts/` holds Allo (SIL Open Font License 1.1, see `fonts/OFL.txt`).
+Paths below are relative to this skill's folder, the folder that holds this `SKILL.md`:
+
+- `scripts/build.py` fills `assets/template.html` from a data JSON file.
+- `assets/example.json` shows the data shape; copy the shape, not the content.
+- `assets/fonts/` holds Allo (SIL Open Font License 1.1, see `assets/fonts/OFL.txt`).
+- `references/` holds the details: read a file only when the step that names it needs it.
+
+Do not edit the template for one project.
 
 ## 1. Scope
 
@@ -73,7 +80,7 @@ Write `<scratch>/map-data.json`:
 | `files` | Verified source `file:line` references. |
 | Optional | `labels` renames the four detail rows. `initial` is the part that opens first; use the part that best answers the question. `plan` is `{title, items: [{title, text}]}` for ordered next steps. `mapTitle` and `mapHint` replace the map heading and its hint. |
 
-Write plain English in short sentences. Put identifiers in backticks; they show as code.
+Write plain English in short sentences. Put identifiers in backticks; they show as code. Every field, its type, and its validation rule: `references/data-format.md`.
 
 ## 5. Demos (optional)
 
@@ -86,13 +93,15 @@ Add a demo only if the reader must understand an algorithm to decide: a selectio
 - Measure text after the fonts load: `document.fonts.ready.then(rebuild)`.
 - Use the template classes: `.btn`, `.btn.sm`, `.seg`, `.seg-item`, `.badge.<tone>`, `.card`, `.bar`, `.readout`, `.box`, `.kbd`, `.hint`.
 
+Read `references/demos.md` before you write a demo. It shows where `build.py` puts each block, a minimal demo, and every class and token.
+
 ## 6. Build and show
 
 ```sh
-python3 -I <this skill's folder>/build.py <scratch>/map-data.json -o <scratch>/<name>-map.html [--sections <scratch>/demos.html]
+python3 -I <this skill's folder>/scripts/build.py <scratch>/map-data.json -o <scratch>/<name>-map.html [--sections <scratch>/demos.html]
 ```
 
-`<this skill's folder>` is the folder that holds this `SKILL.md`. It may be in a project (`.agents/skills/codebase-map`) or global (`~/.agents/skills/codebase-map`). Fix every error and warning that `build.py` prints.
+`<this skill's folder>` may be in a project (`.agents/skills/codebase-map`) or global (`~/.agents/skills/codebase-map`). Fix every error and warning that `build.py` prints.
 
 The page works in two places. Inside a host that sets theme variables (T3 Code), it uses the host theme. Opened alone in a browser, it uses its own light and dark colours.
 
@@ -109,6 +118,7 @@ Never publish the map as a Claude Artifact or upload it anywhere. It is a local 
 - **Layout**: no lines between individual parts; one arrow between steps is enough. Steps stay vertical. Keep the spacing; do not fill free room with a column or a row.
 - **Colour**: the template's `--t-*` tokens only, never fixed colours: `--t-background`, `--t-foreground`, `--t-card`, `--t-border`, `--t-muted`, `--t-muted-foreground`, `--t-secondary`, `--t-success`, `--t-warning`, `--t-info`, `--t-destructive`, `--t-ring`, `--t-code-background`, `--t-radius`, `--t-font-sans`, `--t-font-mono`. Each one takes the host theme variable when it exists and a built-in light or dark value when it does not.
 - **Style**: coss component recipes in plain CSS, as the template has them. `--font-ui` for text (Allo, then `--t-font-sans`), `--t-font-mono` for code.
+- **Icons**: only where they help the reader recognise something; never instead of text. Draw them by hand as inline SVG with `currentColor`, following `references/icons.md`.
 - **Antislop**: no coloured left stripes, no decorative dots, no uppercase labels with wide letter spacing, no pill shape on every control, no glow, no endless animation. A badge always has text.
 - **Accessibility**: native buttons with `aria-pressed`, a radio group for modes, `aria-live` on readouts, a visible focus ring, no motion under `prefers-reduced-motion`.
 

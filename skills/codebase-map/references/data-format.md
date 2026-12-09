@@ -1,9 +1,9 @@
 # Data format
 
-`build.py` reads one JSON file and fills `template.html` with it. This page lists every field. [`example.json`](../skills/codebase-map/example.json) shows a complete file.
+`build.py` reads one JSON file and fills `template.html` with it. This page lists every field. [`assets/example.json`](../assets/example.json) shows a complete file. Paths on this page are relative to the skill folder.
 
 ```sh
-python3 -I skills/codebase-map/build.py map-data.json -o map.html
+python3 -I scripts/build.py map-data.json -o map.html
 ```
 
 ## Validation

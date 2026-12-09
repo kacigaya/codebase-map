@@ -7,7 +7,7 @@ A demo is an interactive section under the map. It lets the reader try an algori
 Write all demos in one HTML file. It holds only `<section>`, `<style>`, and `<script>` blocks, with no `<html>`, `<head>`, or `<body>`.
 
 ```sh
-python3 -I skills/codebase-map/build.py map-data.json -o map.html --sections demos.html
+python3 -I scripts/build.py map-data.json -o map.html --sections demos.html
 ```
 
 `build.py` splits the file into three parts:

@@ -1,31 +1,55 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<p align="center">
+  <img src="assets/icon.svg" alt="codebase-map logo" width="140">
+</p>
 
-# codebase-map
+<h1 align="center">codebase-map</h1>
 
-[![skills.sh](https://skills.sh/b/<owner>/codebase-map)](https://skills.sh/<owner>/codebase-map)
+<p align="center">
+  <strong>Agent skill that explains a codebase as one interactive HTML page.</strong><br>
+  <em>Scan a repo with parallel subagents, then decide what to keep, port, or leave out.</em>
+</p>
 
-An agent skill that explains a codebase as one interactive HTML page. The agent scans the repo with parallel subagents, cuts it into 3 to 6 steps, and gives each part a verdict that answers your question, such as "Port" or "Breaks rules". Select a part to see what it does, what to do with it, and its source files.
+<p align="center">
+  <a href="https://skills.sh/kacigaya/codebase-map"><img alt="skills.sh" src="https://skills.sh/b/kacigaya/codebase-map"></a>
+  <a href="https://www.python.org"><img alt="Python 3" src="https://shieldcn.dev/badge/Python-3-3776ab.svg?variant=secondary&amp;logo=python"></a>
+  <a href="https://nodejs.org"><img alt="Node.js 22.20+" src="https://shieldcn.dev/badge/Node.js-22.20%2B-5fa04e.svg?variant=secondary&amp;logo=nodedotjs"></a>
+  <a href="https://github.com/kacigaya/codebase-map/actions/workflows/ci.yml"><img alt="CI status" src="https://shieldcn.dev/github/ci/kacigaya/codebase-map.svg?variant=secondary&amp;workflow=ci.yml"></a>
+  <a href="https://github.com/kacigaya/codebase-map/blob/main/LICENSE"><img alt="MIT License" src="https://shieldcn.dev/github/license/kacigaya/codebase-map.svg?variant=secondary"></a>
+</p>
 
-![A codebase map of an example app, in light mode](docs/images/example-light.png)
+<p align="center">
+  <img src="docs/images/example-light.png" alt="A codebase map of an example app, in light mode" width="560">
+</p>
+
+## What it does
+
+| Part of the page   | Shows                                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------- |
+| **Steps**          | 3 to 6 rows in flow order, such as "Receive a request" and "Store the data"            |
+| **Parts**          | 12 to 20 cards, one for each piece of the code, at most 6 for each step               |
+| **Verdicts**       | A badge on each card that answers your question, such as "Port" or "Breaks rules"      |
+| **Filter**         | One button for each verdict, with a count; select one to dim the other parts           |
+| **Detail panel**   | What the selected part does, what to do with it, the target file, and the source lines |
+| **Plan**           | Optional ordered next steps under the map                                             |
+| **Demos**          | Optional interactive sections that run a JavaScript port of a key algorithm            |
+
+The question decides the verdicts. With a target project, verdicts are about porting: "Port",
+"Port the idea", "Target has it", "Breaks rules". Without one, the agent picks verdicts such as
+"Core", "Support", "Risk", or "Dead code".
 
 ## Install
 
-Install with the [skills CLI](https://github.com/vercel-labs/skills). It needs Node.js 22.20 or later.
-
-```sh
-npx skills add <owner>/codebase-map
+```bash
+npx skills add kacigaya/codebase-map      # this project
+npx skills add kacigaya/codebase-map -g   # all projects
 ```
 
-This installs the skill into the current project. Add `-g` to install it for your user in all projects:
+The [skills CLI](https://github.com/vercel-labs/skills) needs Node.js 22.20 or later. It installs
+only `skills/codebase-map/`. To install by hand, clone the repo and link that folder into each
+agent's skills folder:
 
-```sh
-npx skills add <owner>/codebase-map -g
-```
-
-To install by hand, clone the repo and link the skill folder into each agent's skills folder:
-
-```sh
-git clone https://github.com/<owner>/codebase-map.git ~/src/codebase-map
+```bash
+git clone https://github.com/kacigaya/codebase-map.git ~/src/codebase-map
 mkdir -p ~/.agents/skills ~/.claude/skills ~/.codex/skills
 ln -s ~/src/codebase-map/skills/codebase-map ~/.agents/skills/codebase-map
 ln -s ~/src/codebase-map/skills/codebase-map ~/.claude/skills/codebase-map
@@ -42,36 +66,65 @@ Ask your agent:
 - "Map `<path or git URL>` for porting into this project."
 - "Explain this codebase with an interactive HTML."
 
-The agent asks only for what it cannot infer: the source, an optional target project, and the question the page must answer.
+The agent asks only for what it cannot infer: the source, an optional target project, and the
+question the page must answer.
 
 ## How it works
 
-1. **Scan.** The agent cuts the source into 6 to 10 slices and scans them in parallel with the smallest fast model. It reads the code itself for every claim that decides a verdict.
-2. **Data.** The agent writes the findings to a data JSON file: steps, verdicts, parts, and an optional plan.
-3. **Build.** `build.py` checks the data and fills `template.html`. The output is one self-contained HTML file with the fonts embedded.
-4. **Page.** The agent shows the page, or gives you its path.
+1. **Scan.** The agent cuts the source into 6 to 10 slices of 200 to 1600 lines and scans them in
+   parallel with the smallest fast model. A git URL is cloned shallow and read as data, never run.
+2. **Verify.** The agent reads the code itself for every demonstrated algorithm, every `file:line`
+   reference, and every claim that decides a "Breaks rules" verdict.
+3. **Write the data.** The findings go into one JSON file: steps, verdicts, parts, and an optional plan.
+4. **Build.** `build.py` validates the data, lists every error at once, and fills `template.html`.
+   The output is one self-contained HTML file with the fonts embedded.
+5. **Show.** The agent previews the page in both themes, or gives you its path.
 
-The agent can also add demos: small interactive sections that run a JavaScript port of a key algorithm.
+The page takes the host's theme variables when they exist and its own light and dark colours when
+they do not. In T3 Code it renders inline in the chat. In Claude Code, Codex, and other agents it is
+a local file that you open in a browser. Without a subagent tool, the agent scans the slices one
+after another.
 
-## Compatibility
+## Develop
 
-- **T3 Code**: the page renders inline in the chat and uses the host theme.
-- **Claude Code, Codex, and other agents**: the page is a local file. Open it in a browser. It has its own light and dark colours and follows the system setting.
+```bash
+python3 -m unittest discover -s tests -v                   # build, validation, escaping, sections, fonts
+python3 -I skills/codebase-map/scripts/build.py \
+  skills/codebase-map/assets/example.json -o /tmp/example.html   # build the example page
+```
 
-The skill uses parallel subagents when the agent has them. Without them, the agent scans the slices one after another.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules and for how to rebuild the screenshots.
 
-## Docs
+## Layout
 
-- [Data format](docs/data-format.md): every field of the data JSON.
-- [Writing demos](docs/demos.md): the `--sections` file, CSS classes, and tokens.
-- [SKILL.md](skills/codebase-map/SKILL.md): the instructions the agent follows.
+```text
+skills/codebase-map/        installed by the skills CLI
+  SKILL.md                  the instructions the agent follows
+  scripts/build.py          validates the data and builds the page (standard library only)
+  assets/template.html      the page: plain CSS and JavaScript, no framework
+  assets/example.json       placeholder data that shows the format
+  assets/fonts/             Allo, with its licence
+  references/data-format.md every field of the data JSON
+  references/demos.md       demo sections, the CSS classes, and the --t-* tokens
+  references/icons.md       how to draw simple icons, and the logo rules
+tests/                      validation, </script> escaping, --sections, --no-fonts
+docs/images/                screenshots of the example page
+```
 
-## Contributing
+The agent reads a file in `references/` only when a step in `SKILL.md` needs it.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+## Limits
+
+Subagents can be wrong. The agent verifies the claims that decide a verdict, but other text on the
+page is a summary, not a proof. The skill never runs the scanned code, so it does not test runtime
+behaviour. The page is a local file: the skill never publishes or uploads it. Pointer actions in
+demos are not checked automatically.
 
 ## Credits and licences
 
 - Code: [MIT](LICENSE).
-- Font: [Allo](https://allo.joshpuckett.me/) by Josh Puckett, under the SIL Open Font License 1.1. See [`skills/codebase-map/fonts/OFL.txt`](skills/codebase-map/fonts/OFL.txt).
-- Style: the template's CSS recreates component recipes from [coss ui](https://coss.com/ui) in plain CSS. coss ui is under the [MIT License](https://github.com/cosscom/ui/blob/main/LICENSE), Copyright (c) 2025 coss.com and Origin UI.
+- Font: [Allo](https://allo.joshpuckett.me/) by Josh Puckett, under the SIL Open Font License 1.1.
+  See [`OFL.txt`](skills/codebase-map/assets/fonts/OFL.txt).
+- Style: the template's CSS recreates component recipes from [coss ui](https://coss.com/ui) in
+  plain CSS. coss ui is under the [MIT License](https://github.com/cosscom/ui/blob/main/LICENSE),
+  Copyright (c) 2025 coss.com and Origin UI.

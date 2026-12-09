@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build a codebase map page from template.html and a data JSON file.
+"""Build a codebase map page from assets/template.html and a data JSON file.
 
-Usage: python3 -I build.py DATA.json -o OUT.html [--sections DEMOS.html] [--no-fonts]
+Usage: python3 -I scripts/build.py DATA.json -o OUT.html [--sections DEMOS.html] [--no-fonts]
 """
 import argparse
 import base64
@@ -11,7 +11,7 @@ import re
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+ASSETS = Path(__file__).resolve().parent.parent / "assets"
 WEIGHTS = {"regular": 400, "medium": 500, "semibold": 600}
 TONES = ["success", "warning", "info", "destructive", "neutral"]
 BLOCK = r"<style[^>]*>(.*?)</style>|(<script\b[^>]*>.*?</script>)"
@@ -80,7 +80,7 @@ def validate(data):
 
 def font_faces():
     faces = []
-    for f in sorted((HERE / "fonts").glob("*.otf")):
+    for f in sorted((ASSETS / "fonts").glob("*.otf")):
         weight = WEIGHTS.get(f.stem.rsplit("_", 1)[-1])
         if weight:
             b64 = base64.b64encode(f.read_bytes()).decode()
@@ -117,7 +117,7 @@ def main():
 
     faces = "" if args.no_fonts else font_faces()
     body, styles, scripts = split_sections(Path(args.sections).read_text()) if args.sections else ("", "", "")
-    page = (HERE / "template.html").read_text()
+    page = (ASSETS / "template.html").read_text()
     for token, value in {
         "/*TITLE*/": html.escape(data["title"]),
         "/*FONTS*/": faces,

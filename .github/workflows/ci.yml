@@ -15,4 +15,4 @@ jobs:
       - name: Run tests
         run: python3 -m unittest discover -s tests -v
       - name: Build the example
-        run: python3 -I skills/codebase-map/build.py skills/codebase-map/example.json -o "$RUNNER_TEMP/example.html"
+        run: python3 -I skills/codebase-map/scripts/build.py skills/codebase-map/assets/example.json -o "$RUNNER_TEMP/example.html"

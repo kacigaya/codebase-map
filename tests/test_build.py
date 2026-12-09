@@ -1,4 +1,4 @@
-"""Tests for skills/codebase-map/build.py. Run: python3 -m unittest discover -s tests -v"""
+"""Tests for skills/codebase-map/scripts/build.py. Run: python3 -m unittest discover -s tests -v"""
 import copy
 import json
 import re
@@ -9,8 +9,8 @@ import unittest
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent / "skills" / "codebase-map"
-BUILD = SKILL / "build.py"
-EXAMPLE = json.loads((SKILL / "example.json").read_text())
+BUILD = SKILL / "scripts" / "build.py"
+EXAMPLE = json.loads((SKILL / "assets" / "example.json").read_text())
 
 
 class BuildTest(unittest.TestCase):
@@ -80,7 +80,7 @@ class BuildTest(unittest.TestCase):
         run, out = self.build(data)
         self.assertEqual(run.returncode, 0, run.stderr)
         page = out.read_text()
-        template = (SKILL / "template.html").read_text()
+        template = (SKILL / "assets" / "template.html").read_text()
         self.assertEqual(page.count("</script>"), template.count("</script>"))
         line = re.search(r"^const DATA = (.*);$", page, re.M).group(1)
         self.assertEqual(json.loads(line), data)
@@ -119,6 +119,14 @@ class SkillFileTest(unittest.TestCase):
         fields = dict(line.split(": ", 1) for line in match.group(1).splitlines())
         self.assertEqual(fields.get("name"), "codebase-map")
         self.assertGreater(len(fields.get("description", "").strip()), 20)
+
+    def test_named_paths_exist(self):
+        text = (SKILL / "SKILL.md").read_text()
+        paths = set(re.findall(r"`((?:scripts|assets|references)/[\w./-]+)`", text))
+        self.assertTrue(paths)
+        for path in paths:
+            with self.subTest(path):
+                self.assertTrue((SKILL / path).exists())
 
 
 if __name__ == "__main__":
