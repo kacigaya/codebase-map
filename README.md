@@ -17,7 +17,8 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/example-light.png" alt="A codebase map of an example app, in light mode" width="560">
+  <a href="https://kacigaya.github.io/codebase-map/"><img src="docs/images/example-light.png" alt="A codebase map of an example app, in light mode" width="560"></a><br>
+  <a href="https://kacigaya.github.io/codebase-map/"><strong>Open the live example</strong></a>
 </p>
 
 ## What it does
