@@ -129,6 +129,5 @@ Never publish the map as a Claude Artifact or upload it anywhere. It is a local 
 
 1. The answer to the question in one sentence.
 2. The page path.
-3. The checks you ran (themes, widths, console) and what you did not test, such as pointer actions.
 
-Do not describe the page.
+Do not describe the page. Do not list the checks you ran or what you did not test. Mention a check only if it failed and you could not fix it.
